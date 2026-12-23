@@ -114,4 +114,23 @@ imp.onchange=async()=>{var total=0,added=0,last;for(const f of imp.files){var x=
 if(total){store();var k=Object.keys(U);refresh(k[k.length-1]);pos()}alert('Đã nạp '+total+' thẻ, trong đó '+added+' từ mới.'+(total?'':' Kiểm tra lại cột Hanzi, hoặc các từ này đã có sẵn.'));imp.value=''};
 tpl.onclick=()=>save('mau_nhap_the.csv','\ufeff'+HEAD.join(',')+'\n鸭肉,yāròu,thịt vịt,,HSK4,Đồ ăn,"牛肉 | niúròu | thịt bò\n羊肉 | yángròu | thịt cừu",,,,');
 setTimeout(pos);
+
+// Đọc tương thích iPhone
+var SP=window.speechSynthesis,UT,stat=document.createElement('div');
+stat.style.cssText='font-size:13px;color:#667;margin:6px 0';
+var bar=document.createElement('div');bar.className='bar';bar.innerHTML='<button id="spk">🔊 Đọc từ lõi</button>';
+document.getElementById('app').before(bar,stat);
+spk.onclick=()=>say(cur.h);
+say=function(t){
+if(!SP){stat.textContent='Trình duyệt này không hỗ trợ đọc.';return}
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+var text=String(t).replace(/↔/g,'，');
+function go(useVoice){var u=UT=new SpeechSynthesisUtterance(text),started=false;u.lang='zh-CN';u.rate=.85;
+var v=useVoice&&SP.getVoices().find(x=>/^zh[-_]CN/i.test(x.lang));if(v)u.voice=v;
+u.onstart=()=>{started=true;stat.textContent='🔊 '+text+(v?' ('+v.name+')':'')};
+u.onerror=e=>{if(e.error=='interrupted'||e.error=='canceled')return;if(v)go(false);else stat.textContent='Lỗi đọc: '+e.error};
+SP.resume();SP.speak(u);
+setTimeout(()=>{if(UT===u&&!started)stat.textContent='Máy chưa phát được tiếng (số giọng tìm thấy: '+SP.getVoices().length+'). Hãy tắt chế độ im lặng và thử lại.'},2500)}
+if(SP.speaking||SP.pending){SP.cancel();setTimeout(()=>go(true),80)}else go(true)};
+if(SP)SP.getVoices();
 merge();opts(lv,['Mọi cấp',...N.map(d=>d.g).sort()]);lv.value='HSK4';level();if(N.some(d=>d.h=='西瓜')){ws.value='西瓜';go('西瓜')}</script></html>
