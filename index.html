@@ -143,7 +143,10 @@ html{scrollbar-width:thin;scrollbar-color:#b9c3cf transparent}
 ::-webkit-scrollbar-thumb:hover{background:#98a3b1;background-clip:content-box;border:3px solid transparent}
 html[data-theme=dark]{scrollbar-color:#414b58 transparent}
 html[data-theme=dark]::-webkit-scrollbar-thumb{background:#414b58;background-clip:content-box;border:3px solid transparent}
-.pic{margin:0 0 14px;max-width:420px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.pic{margin:0 0 14px;max-width:460px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.pic a.picl{display:block;position:relative;cursor:zoom-in}
+.pic a.picl:after{content:"🔎 Tìm trên Google";position:absolute;right:8px;bottom:8px;background:#000000a6;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;opacity:.92}
+.pic a.picl:active:after{opacity:1}
 .pic img{display:block;width:100%;max-height:280px;object-fit:cover;background:#0000000a}
 .pic figcaption{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:7px 11px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 .pic figcaption a{color:var(--accent);text-decoration:none;font-weight:600}
@@ -154,15 +157,24 @@ html[data-theme=dark]::-webkit-scrollbar-thumb{background:#414b58;background-cli
 .imgprev small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 .imgrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .imgrow button{min-height:40px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:6px 11px;font-size:13px}
-.wr{display:flex;flex-direction:column;gap:10px}
-.wrcv{display:block;width:100%;max-width:330px;margin:0 auto;aspect-ratio:1/1;border:1px solid var(--line);border-radius:16px;background:#fff;touch-action:none;cursor:crosshair}
-html[data-theme=dark] .wrcv{background:#0f141a}
-.wrbar,.wrch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.wrbar button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 12px;font-size:14px}
-.wrbar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.wrch button{min-width:48px;min-height:44px;font-size:21px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px}
-.wrch button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.wrch[hidden]{display:none}
+/* nút thao tác chính: to hơn, đặt ngay dưới tiêu đề thẻ */
+#app>.acts{margin:0 0 12px}
+.acts.big{gap:10px;margin-top:0}
+.acts.big button{font-size:calc(15px * var(--scale));font-weight:600;padding:11px 15px;min-height:50px;border-radius:12px;flex:1 1 auto;white-space:nowrap}
+.acts.big button:active{transform:scale(.97)}
+@media(max-width:560px){.acts.big button{flex:1 1 44%;font-size:calc(14px * var(--scale));min-height:48px;padding:10px 10px}}
+/* thứ tự nét viết */
+.stgrid{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:4px 0 14px}
+.stbox{margin:0;width:200px;max-width:46vw;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:8px;box-sizing:border-box}
+.stbox .stcv{position:relative;width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;overflow:hidden}
+html[data-theme=dark] .stbox .stcv{background:#0f141a}
+.stbox img.stgif{display:block;width:100%;height:100%;object-fit:contain}
+.stbox figcaption{text-align:center;font-size:26px;font-weight:700;line-height:1.15;margin-top:6px}
+.sthw{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.sthw svg{max-width:100%;max-height:100%}
+.stmiss{font-size:12px;color:var(--muted);text-align:center;padding:10px;line-height:1.5}
+.stbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.stbar button{min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:12px;padding:8px 12px;font-size:14px}
 .side{display:none}
 @media(max-width:900px){
  .side{display:flex;position:fixed;top:46%;transform:translateY(-50%);z-index:44;align-items:center;justify-content:center;width:40px;height:70px;padding:0;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--fg);font-size:30px;line-height:1;opacity:.92;box-shadow:0 6px 20px #00000024}
@@ -863,7 +875,7 @@ if(!pinEl){
   var tbA=barOf('add'),tbB=barOf('imp');
   if(tbA)toolsEl.appendChild(tbA);
   if(tbB&&tbB!==tbA)toolsEl.appendChild(tbB);
-  toolsEl.insertAdjacentHTML('beforeend','<div class="bar"><button type="button" id="tWrite">✍ Viết chữ Hán</button><button type="button" id="tImg">🖼 Ảnh minh hoạ</button><button type="button" id="tPrint">🖨 In thẻ</button></div>');
+  toolsEl.insertAdjacentHTML('beforeend','<div class="bar"><button type="button" id="tWrite">✍ Thứ tự nét</button><button type="button" id="tImg">🔎 Tìm ảnh</button><button type="button" id="tPrint">🖨 In thẻ</button></div>');
   pinEl.appendChild(toolsEl);
   var tbtEl=D.querySelector('.tbtools');
   if(tbtEl){
@@ -874,7 +886,7 @@ if(!pinEl){
     tbbEl.onclick=function(){toolsEl.hidden=!toolsEl.hidden;tbbEl.classList.toggle('on',!toolsEl.hidden)};
   }
   var tWriteEl=$('tWrite'),tImgEl=$('tImg'),tPrintEl=$('tPrint');
-  if(tWriteEl)tWriteEl.onclick=function(){wrOpen()};
+  if(tWriteEl)tWriteEl.onclick=function(){stOpen()};
   if(tImgEl)tImgEl.onclick=function(){imgOpen()};
   if(tPrintEl)tPrintEl.onclick=function(){window.print()};
 }
@@ -901,14 +913,23 @@ function safeImg(v){
   return '';
 }
 function imgOf(d){return safeImg(d&&d.img)||safeImg(IMG[d&&d.h])}
+function gImgUrl(q){return 'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(String(q||'').trim())}
+function gOpen(u){
+  var w=null;
+  try{w=window.open(u,'_blank','noopener,noreferrer')}catch(e){}
+  if(!w)toast('Trình duyệt chặn mở tab mới — hãy cho phép cửa sổ bật lên');
+}
 function paintPic(d){
   var ap=$('app');if(!ap)return;
   var old=ap.querySelector('.pic');if(old&&old.parentNode)old.parentNode.removeChild(old);
   var u=imgOf(d);if(!u)return;
   var h1=ap.querySelector('h1');if(!h1)return;
+  var gu=gImgUrl((d.h||'')+' '+(d.v||''));
   var fig=mk('figure','pic');
-  fig.innerHTML='<img loading="lazy" decoding="async" alt="Ảnh minh hoạ cho '+esc(d.h||'')+'" src="'+esc(u)+'"><figcaption><span>🖼 '+esc(d.h||'')+'</span><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">Mở ảnh ↗</a></figcaption>';
-  if(h1.nextSibling)ap.insertBefore(fig,h1.nextSibling);else ap.appendChild(fig);
+  fig.innerHTML='<a class="picl" href="'+esc(gu)+'" target="_blank" rel="noopener noreferrer" title="Bấm vào ảnh để xem ảnh trên Google"><img loading="lazy" decoding="async" alt="Ảnh minh hoạ cho '+esc(d.h||'')+'" src="'+esc(u)+'"></a><figcaption><span>🖼 '+esc(d.h||'')+'</span><a href="'+esc(gu)+'" target="_blank" rel="noopener noreferrer">Google ảnh ↗</a></figcaption>';
+  var acts=ap.querySelector('.acts');
+  var ref=(acts&&acts.parentNode===ap)?acts:h1;
+  if(ref.nextSibling)ap.insertBefore(fig,ref.nextSibling);else ap.appendChild(fig);
   var im=fig.querySelector('img');
   if(im)im.onerror=function(){fig.classList.add('bad');fig.insertAdjacentHTML('beforeend','<div class="warn">Không tải được ảnh. Hãy kiểm tra lại đường dẫn (cần https://… hoặc tệp .jpg .png .webp).</div>')};
 }
@@ -932,47 +953,11 @@ function setImg(h,url){
   if(url)IMG[h]=url;else delete IMG[h];
   saveIMG();refresh(h);
 }
-var imgOvl=null,imgTgt='';
-function imgClose(){if(imgOvl)imgOvl.hidden=true}
-function imgPrev(){
-  var box=$('imgPrev');if(!box)return;
-  var u=safeImg($('imgIn')?$('imgIn').value:'');
-  if(!u){box.innerHTML='';return}
-  box.innerHTML='<div class="imgprev"><img src="'+esc(u)+'" alt="Xem trước ảnh"><small>Xem trước — nếu không hiện là đường dẫn sai hoặc trang không cho lấy ảnh.</small></div>';
-  var i=box.querySelector('img');
-  if(i)i.onerror=function(){box.innerHTML='<div class="imgprev"><small>⚠️ Không tải được ảnh này (đường dẫn sai hoặc trang chặn lấy ảnh).</small></div>'};
-}
 function imgOpen(){
   if(!cur||!cur.h){toast('Chưa chọn từ nào');return}
-  if(!unlocked){need(imgOpen);return}
-  if(!imgOvl){
-    imgOvl=mk('div','ovl');imgOvl.hidden=true;
-    imgOvl.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="imgTtl"><h2 id="imgTtl">🖼 Ảnh minh hoạ</h2>'
-     +'<p class="hint">Dán đường dẫn ảnh: bắt đầu bằng <b>https://…</b> hoặc đường dẫn tệp ảnh cùng thư mục (vd: anh/tao.jpg). Ảnh sẽ hiện ở đầu thẻ của từ này trên máy bạn.</p>'
-     +'<input id="imgIn" type="url" inputmode="url" autocomplete="off" placeholder="https://upload.wikimedia.org/…/Apple.jpg" aria-label="Đường dẫn ảnh">'
-     +'<div id="imgPrev"></div><div class="prow"><button type="button" class="pri" id="imgOk">💾 Lưu ảnh</button><button type="button" id="imgDel">🗑 Xoá ảnh</button><button type="button" id="imgFind">🔎 Tìm ảnh</button><button type="button" id="imgNo">Đóng</button></div></div>';
-    B.appendChild(imgOvl);
-    $('imgIn').addEventListener('input',imgPrev);
-    $('imgOk').onclick=function(){
-      var u=safeImg($('imgIn').value);
-      if(!u){toast('Đường dẫn chưa hợp lệ — cần https://… hoặc tệp .jpg .png .webp',3200);return}
-      setImg(imgTgt,u);toast('Đã lưu ảnh cho “'+imgTgt+'”',2000);imgClose();
-    };
-    $('imgDel').onclick=function(){setImg(imgTgt,'');toast('Đã xoá ảnh của “'+imgTgt+'”');imgClose()};
-    $('imgFind').onclick=function(){
-      var u='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(imgTgt+(cur&&cur.v?' '+cur.v:''));
-      if(!window.open(u,'_blank','noopener,noreferrer'))toast('Trình duyệt chặn mở tab mới — hãy cho phép cửa sổ bật lên');
-    };
-    $('imgNo').onclick=imgClose;
-    imgOvl.addEventListener('mousedown',function(e){if(e.target===imgOvl)imgClose()});
-  }
-  imgTgt=cur.h;
-  imgOvl.hidden=false;
-  $('imgTtl').textContent='🖼 Ảnh minh hoạ cho “'+imgTgt+'”';
-  $('imgIn').value=safeImg(cur.img)||safeImg(IMG[imgTgt])||'';
-  imgPrev();
-  setTimeout(function(){try{$('imgIn').focus()}catch(e){}},60);
+  gOpen(gImgUrl([cur.h,cur.v].filter(Boolean).join(' ')));
 }
+/* bấm vào ảnh minh hoạ (thẻ .pic) cũng mở tìm kiếm ảnh Google — xem paintPic() */
 
 /* ---------- 3b. ô link ảnh trong biểu mẫu sửa + nút thao tác ---------- */
 var _editB=edit;
@@ -1020,132 +1005,112 @@ edit=function(isNew){
 };
 var _actsB=addActs;
 addActs=function(){
+  var app=$('app');if(!app)return;
+  /* bỏ hàng nút cũ (nếu có) để dựng lại ở đầu thẻ */
+  for(var i=app.children.length-1;i>=0;i--){
+    var ch=app.children[i];
+    if(ch&&ch.classList&&ch.classList.contains('acts')&&ch.parentNode===app)app.removeChild(ch);
+  }
   _actsB();
-  var a=D.querySelector('#app .info .acts');
-  if(a&&!a.querySelector('[data-act="write"]'))a.insertAdjacentHTML('beforeend','<button type="button" data-act="write">✍ Viết chữ</button><button type="button" data-act="img">🖼 Ảnh</button>');
+  var a=app.querySelector('.info .acts')||app.querySelector('.acts');
+  if(!a)return;
+  if(!a.querySelector('[data-act="write"]'))a.insertAdjacentHTML('beforeend','<button type="button" data-act="write" title="Xem thứ tự viết từng nét (ảnh động, phím W)">✍ Viết chữ</button><button type="button" data-act="img" title="Mở tìm kiếm ảnh Google cho từ này (phím I)">🖼 Ảnh</button>');
+  a.classList.add('big');
+  var h1=app.querySelector('h1');
+  if(h1&&h1.parentNode===app)app.insertBefore(a,h1.nextSibling);
+  else if(app.firstChild!==a)app.insertBefore(a,app.firstChild);
 };
 D.addEventListener('click',function(e){
   var b=(e.target&&e.target.closest)?e.target.closest('.acts button[data-act]'):null;
   if(!b)return;
   var act=b.getAttribute('data-act');
-  if(act==='write')wrOpen();
+  if(act==='write')stOpen();
   else if(act==='img')imgOpen();
 });
 
-/* ---------- 4. tập viết chữ Hán (canvas, dùng được bằng ngón tay) ---------- */
-var wOvl=null,wCv=null,wCtx=null,wCh='',wShow=true,wPaths=[],wDraw=false;
-function wrList(){var s=(cur&&cur.h)||'';return Array.from(String(s)).filter(function(c){return /[\u3400-\u9fff]/.test(c)})}
-function drawW(){
-  if(!wCv||!wCtx)return;
-  var c=wCtx,s=wCv.width,hh=wCv.height;
-  if(!s||!hh)return;
-  var dark=D.documentElement.getAttribute('data-theme')==='dark';
-  c.clearRect(0,0,s,hh);
-  var pad=Math.round(s*0.06),w=s-pad*2,x0=pad,y0=pad,i,j;
-  c.save();
-  c.lineWidth=Math.max(1,s*0.004);
-  c.strokeStyle=dark?'#2c3540':'#c9d5e3';
-  c.setLineDash([Math.max(3,s*0.02),Math.max(3,s*0.02)]);
-  c.beginPath();
-  c.moveTo(x0,y0+w/2);c.lineTo(x0+w,y0+w/2);
-  c.moveTo(x0+w/2,y0);c.lineTo(x0+w/2,y0+w);
-  c.moveTo(x0,y0);c.lineTo(x0+w,y0+w);
-  c.moveTo(x0+w,y0);c.lineTo(x0,y0+w);
-  c.stroke();
-  c.setLineDash([]);
-  c.strokeStyle=dark?'#3b4756':'#aebecd';
-  c.lineWidth=Math.max(1.5,s*0.006);
-  c.strokeRect(x0,y0,w,w);
-  if(wShow&&wCh){
-    c.fillStyle=dark?'rgba(255,255,255,.18)':'rgba(24,36,54,.17)';
-    c.textAlign='center';c.textBaseline='middle';
-    c.font=Math.round(w*0.84)+'px "KaiTi","STKaiti","Kaiti SC","Noto Serif SC","Microsoft YaHei","PingFang SC",serif';
-    c.fillText(wCh,x0+w/2,y0+w/2);
-  }
-  var ink=dark?'#8ab4f8':'#1a73e8';
-  c.strokeStyle=ink;c.fillStyle=ink;c.lineCap='round';c.lineJoin='round';
-  c.lineWidth=Math.max(5,s*0.04);
-  for(i=0;i<wPaths.length;i++){
-    var p=wPaths[i];
-    if(!p||!p.length)continue;
-    if(p.length===1){c.beginPath();c.arc(p[0][0],p[0][1],c.lineWidth/2,0,6.2832);c.fill();continue}
-    c.beginPath();c.moveTo(p[0][0],p[0][1]);
-    for(j=1;j<p.length;j++)c.lineTo(p[j][0],p[j][1]);
-    c.stroke();
-  }
-  c.restore();
+/* ---------- 4. thứ tự nét viết (ảnh động GIF, dự phòng bằng hanzi-writer) ---------- */
+var stOvl=null,stBoxes=[],stHW=null;
+function zhChars(s){return Array.from(String(s||'')).filter(function(c){return /[\u3400-\u9fff]/.test(c)})}
+function stGifUrl(c){return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(c)+'-order.gif'}
+function hwLoad(cb){
+  if(window.HanziWriter){cb(true);return}
+  if(stHW){stHW.push(cb);return}
+  stHW=[cb];
+  var sc=mk('script');
+  sc.src='https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js';
+  sc.onload=function(){var q=stHW;stHW=null;(q||[]).forEach(function(f){try{f(true)}catch(e){}})};
+  sc.onerror=function(){var q=stHW;stHW=null;(q||[]).forEach(function(f){try{f(false)}catch(e){}})};
+  B.appendChild(sc);
 }
-function sizeW(){
-  if(!wCv)return;
-  var r=wCv.getBoundingClientRect?wCv.getBoundingClientRect():null;
-  var w=Math.round((r&&r.width)||320);if(w<160)w=320;
-  var dpr=Math.min(3,window.devicePixelRatio||1);
-  wCv.width=Math.round(w*dpr);wCv.height=Math.round(w*dpr);
-  drawW();
+function hwDraw(host,c,size){
+  hwLoad(function(ok){
+    if(!ok){host.innerHTML='<div class="stmiss">Không tải được hình thứ tự nét.<br>Hãy kiểm tra mạng hoặc bấm “Tìm thứ tự nét”.</div>';return}
+    host.innerHTML='';
+    try{
+      var w=HanziWriter.create(host,c,{width:size,height:size,padding:6,showOutline:true,strokeColor:'#1a73e8',outlineColor:'#b9c6d6',radicalColor:'#1a73e8',highlightColor:'#ffc107'});
+      host.__w=w;
+      w.animateCharacter();
+    }catch(e){host.innerHTML='<div class="stmiss">Chữ này chưa có dữ liệu nét.</div>'}
+  });
 }
-function wrSetCh(c){
-  if(c)wCh=c;
-  wPaths=[];
-  var tabs=$('wrCh');
-  if(tabs){
-    var bs=tabs.querySelectorAll('button');
-    for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i].getAttribute('data-c')===wCh);
+function stReplay(){
+  stBoxes.forEach(function(o){
+    if(o.host){
+      if(o.host.__w){try{o.host.__w.animateCharacter();return}catch(e){}}
+      hwDraw(o.host,o.ch,o.size);
+      return;
+    }
+    if(o.img&&o.mkGif){if(o.img.parentNode)o.img.parentNode.removeChild(o.img);o.mkGif()}
+  });
+}
+function stOpen(){
+  var list=zhChars(cur&&cur.h);
+  if(!list.length){toast('Từ này không có chữ Hán để xem thứ tự nét');return}
+  if(!stOvl){
+    stOvl=mk('div','ovl');stOvl.id='stOvl';stOvl.hidden=true;
+    stOvl.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="stTtl"><h2 id="stTtl">✍️ Thứ tự nét viết</h2>'
+     +'<p class="hint" id="stHint"></p><div class="stgrid" id="stGrid"></div>'
+     +'<div class="stbar"><button type="button" id="stAgain">🔁 Xem lại</button><button type="button" id="stSay">🔊 Đọc</button><button type="button" id="stFind">🔎 Tìm thứ tự nét</button><button type="button" id="stNo">Đóng</button></div></div>';
+    B.appendChild(stOvl);
+    $('stAgain').onclick=stReplay;
+    $('stSay').onclick=function(){if(cur&&cur.h)say(cur.h)};
+    $('stFind').onclick=function(){gOpen(gImgUrl(((cur&&cur.h)||'')+' 笔顺 stroke order'))};
+    $('stNo').onclick=function(){stOvl.hidden=true};
+    stOvl.addEventListener('mousedown',function(e){if(e.target===stOvl)stOvl.hidden=true});
   }
-  drawW();
-}
-function wrOpen(){
-  var list=wrList();
-  if(!list.length){toast('Từ này không có chữ Hán để tập viết');return}
-  if(!wOvl){
-    wOvl=mk('div','ovl');wOvl.hidden=true;
-    wOvl.innerHTML='<div class="panel" role="dialog" aria-modal="true" aria-labelledby="wrTtl"><h2 id="wrTtl">✍️ Tập viết chữ Hán</h2>'
-     +'<p class="hint" id="wrHint"></p>'
-     +'<div class="wrch" id="wrCh"></div>'
-     +'<div class="wr"><canvas class="wrcv" id="wrCv" aria-label="Khung viết chữ Hán"></canvas>'
-     +'<div class="wrbar"><button type="button" id="wrClr">🧹 Xoá nét</button><button type="button" id="wrGd" class="on">👁 Chữ mẫu</button><button type="button" id="wrSay">🔊 Đọc</button><button type="button" id="wrSt">🔎 Thứ tự nét</button><button type="button" id="wrNo">Đóng</button></div></div></div>';
-    B.appendChild(wOvl);
-    wCv=$('wrCv');wCtx=(wCv&&wCv.getContext)?wCv.getContext('2d'):null;
-    var pt=function(e){
-      var r=wCv.getBoundingClientRect(),k=(r&&r.width)?wCv.width/r.width:1;
-      return [(e.clientX-r.left)*k,(e.clientY-r.top)*k];
+  var hint=$('stHint');
+  if(hint)hint.textContent='Từ “'+((cur&&cur.h)||'')+'”'+(cur&&cur.v?' ('+cur.v+')':'')+': hình động viết lần lượt từng nét. Bấm “Xem lại” để xem lại từ đầu.';
+  var grid=$('stGrid');
+  if(!grid)return;
+  grid.innerHTML='';stBoxes=[];
+  var size=Math.max(150,Math.min(230,Math.round(((window.innerWidth||360)-150)/2)));
+  list.forEach(function(c){
+    var fig=mk('figure','stbox');
+    fig.innerHTML='<div class="stcv"></div><figcaption>'+esc(c)+'</figcaption>';
+    var cv=fig.querySelector('.stcv');
+    grid.appendChild(fig);
+    var o={ch:c,img:null,host:null,size:size,mkGif:null};
+    stBoxes.push(o);
+    o.mkGif=function(){
+      var im=mk('img','stgif');
+      im.alt='Thứ tự nét viết chữ '+c;
+      im.decoding='async';
+      im.onerror=function(){
+        if(im.parentNode)im.parentNode.removeChild(im);
+        o.img=null;
+        var host=mk('div','sthw');
+        host.style.width=size+'px';host.style.height=size+'px';
+        cv.appendChild(host);
+        o.host=host;
+        hwDraw(host,c,size);
+      };
+      im.src=stGifUrl(c);
+      cv.appendChild(im);
+      o.img=im;
     };
-    wCv.addEventListener('pointerdown',function(e){
-      if(e.button&&e.button!==0)return;
-      e.preventDefault();wDraw=true;
-      try{wCv.setPointerCapture(e.pointerId)}catch(x){}
-      wPaths.push([pt(e)]);drawW();
-    });
-    wCv.addEventListener('pointermove',function(e){
-      if(!wDraw)return;
-      e.preventDefault();
-      var p=wPaths[wPaths.length-1];if(!p)return;
-      p.push(pt(e));drawW();
-    });
-    ['pointerup','pointercancel','pointerout'].forEach(function(n){
-      wCv.addEventListener(n,function(){wDraw=false});
-    });
-    $('wrClr').onclick=function(){wPaths=[];drawW()};
-    $('wrGd').onclick=function(){wShow=!wShow;this.classList.toggle('on',wShow);drawW()};
-    $('wrSay').onclick=function(){if(wCh)say(wCh)};
-    $('wrSt').onclick=function(){
-      var u='https://www.google.com/search?q='+encodeURIComponent(wCh+' 笔顺 stroke order');
-      if(!window.open(u,'_blank','noopener,noreferrer'))toast('Trình duyệt chặn mở tab mới');
-    };
-    $('wrNo').onclick=function(){wOvl.hidden=true};
-    $('wrCh').addEventListener('click',function(e){
-      var b=(e.target&&e.target.closest)?e.target.closest('button[data-c]'):null;
-      if(b)wrSetCh(b.getAttribute('data-c'));
-    });
-    wOvl.addEventListener('mousedown',function(e){if(e.target===wOvl)wOvl.hidden=true});
-    window.addEventListener('resize',function(){if(wOvl&&!wOvl.hidden)sizeW()});
-  }
-  var tabs2=$('wrCh');
-  tabs2.innerHTML=list.length>1?list.map(function(c){return '<button type="button" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join(''):'';
-  tabs2.hidden=list.length<2;
-  $('wrHint').textContent='Từ “'+((cur&&cur.h)||'')+'”'+(cur&&cur.v?' ('+cur.v+')':'')+'. Dùng ngón tay hoặc chuột viết theo chữ mẫu mờ trong ô kẻ; bấm “Xoá nét” để viết lại.';
-  wOvl.hidden=false;
-  wrSetCh(list[0]);
-  setTimeout(sizeW,60);
+    o.mkGif();
+  });
+  stOvl.hidden=false;
 }
 
 /* ---------- 5. cài đặt cho tính năng mới + phím tắt ---------- */
@@ -1178,7 +1143,7 @@ openSet=function(){
       toast(this.checked?'Đã hiện nút mũi tên hai bên':'Đã ẩn nút mũi tên hai bên',1600);
     };
     var keyEl=sOvl.querySelector('.keys');
-    if(keyEl)keyEl.innerHTML+='<br><b>Thêm:</b> W viết chữ Hán · I ảnh minh hoạ · T hộp công cụ';
+    if(keyEl)keyEl.innerHTML+='<br><b>Thêm:</b> W thứ tự nét viết · I tìm ảnh Google · T hộp công cụ';
   }
   var arEl2=$('sArrows');
   if(arEl2)arEl2.checked=ST.sideArrows!==false;
@@ -1188,7 +1153,7 @@ D.addEventListener('keydown',function(e){
   var tg=e.target||{},tag=String(tg.tagName||'').toUpperCase();
   if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
   var k=String(e.key||'').toLowerCase();
-  if(k==='w'){wrOpen()}
+  if(k==='w'){stOpen()}
   else if(k==='i'){imgOpen()}
   else if(k==='t'){var tbb2=$('toolBtn');if(tbb2)tbb2.click()}
 });
